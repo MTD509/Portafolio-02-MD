@@ -1,0 +1,275 @@
+/* style.css - Dark Theme with Muted Cyan/Off-White Accents & Fading Background */
+
+/* Basic styling for the entire page */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #0a0a0a; /* Default background */
+    color: #e0e0e0;
+    overflow-x: hidden;
+    transition: background-color 1s ease-in-out;
+    /* Removed padding-top from body; will be handled by section padding */
+}
+
+/* Navigation Bar Styles - Now positioned as a Left Sidebar */
+.navbar {
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    padding: 20px 0; /* Vertical padding, horizontal padding handled by list */
+    position: fixed; /* Fixed position */
+    top: 0;
+    left: 0; /* Positioned on the left */
+    width: 200px; /* Width of the sidebar */
+    height: 100vh; /* Full viewport height */
+    z-index: 10;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5); /* Shadow on the right side */
+    display: flex;
+    justify-content: center; /* Center the nav content */
+    align-items: flex-start; /* Align nav items to the top */
+    flex-direction: column; /* Stack nav items vertically */
+}
+
+.navbar nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column; /* Stack list items vertically */
+    align-items: center; /* Center list items */
+    width: 100%; /* Take full width of navbar */
+}
+
+.navbar nav ul li {
+    margin: 10px 0; /* Vertical margin between nav items */
+    width: 100%; /* Allow list items to take full width for centering */
+    text-align: center; /* Center the text within the list item */
+}
+
+.navbar nav ul li a {
+    color: #88dddd; /* Muted cyan text */
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    padding: 10px 15px; /* Padding for clickable area */
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 4px rgba(100, 220, 220, 0.3);
+    display: block; /* Make the whole area clickable */
+    width: calc(100% - 30px); /* Adjust width considering padding */
+    margin: 0 auto; /* Center the link within its container */
+}
+
+.navbar nav ul li a:hover,
+.navbar nav ul li a.active {
+    color: #ffffff; /* White on hover/active */
+    background-color: rgba(100, 220, 220, 0.2); /* Subtle cyan background */
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+/* Styling for general sections - adjusted for sidebar */
+.section {
+    padding: 80px 20px;
+    margin-bottom: 30px;
+    text-align: left; /* Default text alignment for section content */
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    /* Adjust margin-left to account for the fixed sidebar */
+    margin-left: 200px; /* Match the width of the sidebar */
+    width: calc(100% - 200px); /* Content takes the remaining width */
+}
+
+/* Specific section styles */
+.section.services {
+    color: #66cccc;
+}
+.section.experience {
+    color: #66cccc;
+}
+
+/* Content container within sections - Adjusted for sidebar */
+.content {
+    max-width: 900px; /* Max width for content */
+    margin: 0 auto; /* Center the content block horizontally within its section */
+    padding: 0 20px; /* Horizontal padding within the content block */
+    text-align: left; /* Ensure text inside content is left-aligned */
+    color: #e0e0e0;
+}
+
+/* Headings */
+h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #88dddd;
+    text-shadow: 0 0 8px rgba(100, 220, 220, 0.5);
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #88dddd;
+    text-shadow: 0 0 6px rgba(100, 220, 220, 0.4);
+}
+
+h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #77cccc;
+}
+
+/* Paragraphs */
+p {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #cccccc;
+}
+
+/* Wrapper for media elements to enable centering */
+.media-wrapper {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center; /* Center media elements themselves */
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* General styling for media elements (video, img, model-viewer) */
+.media-wrapper video,
+.media-wrapper img,
+.media-wrapper model-viewer {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px auto; /* Center block elements and add vertical margin */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(100, 220, 220, 0.15), 0 4px 4px rgba(0,0,0,0.3);
+}
+
+/* Specific adjustments for images */
+.media-wrapper img {
+    width: 450px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Specific styling for model-viewer */
+.media-wrapper model-viewer {
+    width: 100%;
+    height: 600px;
+    border: none;
+    --poster-background: #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(100, 220, 220, 0.15), 0 4px 4px rgba(0,0,0,0.3);
+}
+
+/* Styling for a gallery of multiple images */
+.image-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+.image-gallery img {
+    width: 450px;
+    max-width: 100%;
+    height: auto;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(100, 220, 220, 0.15), 0 4px 4px rgba(0,0,0,0.3);
+}
+
+/* Canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.5;
+    margin-left: 200px; /* Also offset canvas if it's meant to be aligned with content */
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .navbar {
+        width: 180px; /* Slightly smaller sidebar */
+    }
+    .section {
+        margin-left: 180px; /* Adjust content margin */
+        width: calc(100% - 180px);
+        padding: 60px 15px;
+    }
+     canvas {
+        margin-left: 180px;
+        width: calc(100% - 180px);
+    }
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.5rem; }
+    p { font-size: 1.1rem; }
+    .content { max-width: 700px; } /* Reduce content max-width */
+}
+
+@media (max-width: 768px) {
+    /* Make navbar a full-width header again on smaller screens */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto; /* Height adjusts to content */
+        padding: 15px 15px;
+        justify-content: center; /* Center navbar items */
+        flex-direction: row; /* Back to horizontal */
+    }
+    .navbar nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .navbar nav ul li {
+        margin: 5px 10px;
+    }
+    .navbar nav ul li a {
+        font-size: 0.95em;
+        padding: 6px 8px;
+    }
+
+    /* Reset section and content margins for smaller screens */
+    .section {
+        margin-left: 0;
+        width: 100%;
+        padding: 50px 15px;
+        text-align: center; /* Re-center text on smaller screens */
+    }
+     canvas {
+        margin-left: 0;
+        width: 100%;
+    }
+    .content {
+        margin: 0 auto; /* Center content block */
+        text-align: center; /* Center text in content */
+    }
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.3rem; }
+    .content { padding: 0 15px; }
+    .media-wrapper, .image-gallery { gap: 20px; }
+    .media-wrapper img, .image-gallery img { width: 100%; max-width: 450px; }
+    .media-wrapper model-viewer { height: 450px; }
+}
+
+@media (max-width: 576px) {
+    .section { padding: 40px 10px; }
+    .media-wrapper img, .image-gallery img { width: 100%; max-width: 100%; }
+    .navbar { padding: 10px 5px; }
+    .navbar nav ul li { margin: 3px 5px; }
+}
